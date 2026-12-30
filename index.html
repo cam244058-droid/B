@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b25">
+<meta name="description" content="Triển lãm lịch sử số: Hành trình Chủ tịch Hồ Chí Minh từ năm 1890 đến năm 1969.">
+<title>Hành trình Hồ Chí Minh | Triển lãm lịch sử số</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{--green:#12372e;--green2:#1d5142;--gold:#d6ad62;--cream:#f5f0e5;--paper:#fffdf7;--ink:#202a26;--muted:#68736d;--line:#e4dccb;--red:#a83d32}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}body{margin:0;background:var(--cream);color:var(--ink);font-family:"Be Vietnam Pro",sans-serif;line-height:1.7}a{color:inherit}img{display:block;max-width:100%}
+.nav{position:sticky;top:0;z-index:1000;background:rgba(14,43,35,.97);color:#fff;box-shadow:0 5px 24px #0002}.navin{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:12px 22px;gap:18px}.brand{font-weight:800;letter-spacing:.08em;color:#f1d79f;text-decoration:none;font-size:13px}.navlinks{display:flex;gap:20px;align-items:center;overflow:auto;white-space:nowrap}.navlinks a{text-decoration:none;font-size:12px;color:#f6f0e4;opacity:.9}.navlinks a:hover{color:var(--gold)}
+.hero{min-height:610px;background:linear-gradient(90deg,rgba(8,30,25,.94),rgba(8,30,25,.68) 54%,rgba(8,30,25,.18)),url('https://commons.wikimedia.org/wiki/Special:FilePath/Ho_Chi_Minh_1950s.jpg') center/cover no-repeat;display:flex;align-items:center;color:#fff}.hero-inner{max-width:1180px;width:100%;margin:auto;padding:78px 24px}.eyebrow{color:#e6c77f;text-transform:uppercase;letter-spacing:.2em;font-size:11px;font-weight:700}.hero h1{font:800 clamp(42px,7vw,82px)/1.12 "Playfair Display",serif;max-width:800px;margin:20px 0}.hero p{max-width:670px;color:#eee9dc;font-size:16px}.hero-stats{display:flex;gap:34px;flex-wrap:wrap;margin:36px 0}.stat strong{display:block;font:700 30px "Playfair Display",serif;color:#f0ce85}.stat span{font-size:12px;color:#eee}.cta{display:inline-block;padding:13px 22px;background:var(--gold);color:#1b2d25;text-decoration:none;font-weight:800;border-radius:3px}
+.wrap{max-width:1120px;margin:auto;padding:0 22px}.section{padding:76px 0}.section.white{background:var(--paper)}.section.dark{background:var(--green);color:#fff}.kicker{color:#9b7538;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:800}.section.dark .kicker{color:#e3bf77}.heading{font:700 clamp(30px,4vw,46px)/1.2 "Playfair Display",serif;margin:10px 0 16px;color:var(--green)}.dark .heading{color:#fff}.lead{max-width:790px;color:var(--muted)}.dark .lead{color:#d5ded8}
+.intro-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:34px;align-items:center}.quote{padding:28px;background:#efe6d4;border-left:4px solid var(--gold);font:600 21px/1.5 "Playfair Display",serif;color:#3d4037}.quote small{display:block;font:500 11px "Be Vietnam Pro";margin-top:15px;color:#746c5b}
+.feature-img{width:100%;height:360px;object-fit:cover;border-radius:4px;box-shadow:18px 18px 0 #d9c9a9}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}.card{background:var(--paper);border:1px solid var(--line);padding:22px;border-radius:5px}.card .year{font:700 25px "Playfair Display";color:#a47b37}.card h3{margin:8px 0;color:var(--green);font-size:17px}.card p{font-size:13px;color:var(--muted);margin:0}
+.timeline{position:relative;margin:40px auto 0;max-width:900px}.timeline:before{content:"";position:absolute;left:118px;top:5px;bottom:5px;width:2px;background:#d8c79f}.event{display:grid;grid-template-columns:100px 1fr;gap:38px;margin:0 0 25px;position:relative}.event:before{content:"";position:absolute;left:111px;top:12px;width:15px;height:15px;border-radius:50%;background:var(--gold);border:3px solid var(--paper);box-shadow:0 0 0 2px var(--gold)}.event time{text-align:right;color:#a17a3e;font-weight:800;font-size:13px;padding-top:7px}.eventbox{background:#fff;border:1px solid var(--line);padding:18px 21px;border-radius:4px}.eventbox h3{margin:0 0 5px;color:var(--green);font-size:16px}.eventbox p{margin:0;color:var(--muted);font-size:13px}
+.mapbox{height:470px;border:5px solid #fff;box-shadow:0 12px 32px #102b2518;border-radius:5px;z-index:1}.mapnote{font-size:12px;color:var(--muted);margin-top:12px}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}.photo{background:#e9e0d0;min-height:210px;position:relative;overflow:hidden;border-radius:4px}.photo img{width:100%;height:230px;object-fit:cover;transition:transform .4s}.photo:hover img{transform:scale(1.05)}.photo span{display:block;background:#fff;padding:10px 12px;font-size:12px;font-weight:700;color:var(--green)}
+.chartgrid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:30px}.chartcard{background:#fff;border:1px solid var(--line);padding:20px;border-radius:5px;min-width:0}.chartcard h3{margin:0 0 6px;color:var(--green);font-size:16px}.chartcard p{font-size:12px;color:var(--muted);margin:0 0 12px}.chartarea{height:290px;position:relative}
+.tablewrap{overflow-x:auto;margin-top:24px;background:#fff;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;min-width:650px;font-size:13px}th,td{padding:13px 16px;border-bottom:1px solid #eee7d9;text-align:left;vertical-align:top}th{background:var(--green);color:#fff}td:first-child{font-weight:800;color:#9b7438;white-space:nowrap}
+.meaning{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px}.meaning article{border:1px solid #557165;padding:24px;background:#1a463a}.meaning h3{color:#f0d18d;margin:0 0 8px}.meaning p{font-size:13px;color:#e0e8e2;margin:0}
+.footer{background:#0a211b;color:#cbd5ce;padding:32px 20px;text-align:center;font-size:12px}.footer strong{color:#e6c77f}
+@media(max-width:760px){.navin{display:block;padding:10px 14px}.brand{display:block;margin-bottom:8px}.navlinks{gap:15px;padding-bottom:4px}.navlinks a{font-size:11px}.hero{min-height:560px;background-position:58% center}.hero-inner{padding:60px 20px}.hero p{font-size:14px}.hero-stats{gap:18px}.stat strong{font-size:25px}.section{padding:54px 0}.intro-grid,.chartgrid,.meaning{grid-template-columns:1fr}.feature-img{height:270px}.cards{grid-template-columns:1fr}.timeline:before{left:83px}.event{grid-template-columns:68px 1fr;gap:28px}.event:before{left:76px}.event time{font-size:11px}.eventbox{padding:15px}.gallery{grid-template-columns:repeat(2,1fr);gap:10px}.photo img{height:175px}.mapbox{height:390px}.chartarea{height:260px}}
+@media(max-width:390px){.gallery{grid-template-columns:1fr 1fr}.hero h1{font-size:40px}.stat strong{font-size:22px}}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="navin">
+<a class="brand" href="#top">DI SẢN LỊCH SỬ VIỆT NAM</a>
+<div class="navlinks"><a href="#gioi-thieu">Giới thiệu</a><a href="#hanh-trinh">Hành trình</a><a href="#ban-do">Bản đồ</a><a href="#tu-lieu">Tư liệu ảnh</a><a href="#moc-lich-su">Mốc lịch sử</a><a href="#y-nghia">Ý nghĩa</a></div>
+</div></nav>
+<header class="hero" id="top"><div class="hero-inner">
+<div class="eyebrow">Triển lãm lịch sử trực tuyến · 1890 — 1969</div>
+<h1>HÀNH TRÌNH<br>TÌM ĐƯỜNG CỨU NƯỚC</h1>
+<p>Cuộc đời và sự nghiệp cách mạng của Chủ tịch Hồ Chí Minh — từ quê hương Nghệ An, những năm tháng tuổi trẻ, hành trình bôn ba tìm đường cứu nước đến khi lãnh đạo cách mạng Việt Nam.</p>
+<div class="hero-stats">
+<div class="stat"><strong>79 năm</strong><span>Cuộc đời (1890–1969)</span></div>
+<div class="stat"><strong>30 năm</strong><span>Bôn ba ở nước ngoài</span></div>
+<div class="stat"><strong>19 mốc</strong><span>Tiêu biểu trong hai tư liệu</span></div>
+</div>
+<a class="cta" href="#gioi-thieu">BẮT ĐẦU KHÁM PHÁ ↓</a>
+</div></header>
+
+<section class="section white" id="gioi-thieu"><div class="wrap">
+<div class="kicker">Mở đầu · Bối cảnh lịch sử</div><h2 class="heading">Từ tuổi thơ yêu nước đến khát vọng độc lập dân tộc</h2>
+<div class="intro-grid"><div>
+<p class="lead">Cuối thế kỉ XIX, đầu thế kỉ XX, Việt Nam chìm dưới ách thống trị của thực dân Pháp và phong kiến tay sai. Nhiều phong trào yêu nước diễn ra sôi nổi nhưng lần lượt thất bại, khiến cách mạng Việt Nam lâm vào khủng hoảng về đường lối cứu nước và giai cấp lãnh đạo.</p>
+<p>Trong bối cảnh ấy, Nguyễn Tất Thành sớm hình thành lòng yêu nước từ truyền thống quê hương Nghệ An, gia đình nhà Nho yêu nước và những trải nghiệm trong quá trình học tập, hoạt động tại Huế, Phan Thiết, Sài Gòn. Ngày 5/6/1911, Người lấy tên Văn Ba, rời Bến Nhà Rồng, bắt đầu hành trình tìm con đường giải phóng dân tộc.</p>
+<div class="quote">“Tôi muốn đi ra ngoài xem nước Pháp và các nước khác. Sau khi xem xét họ làm như thế nào, tôi sẽ trở về giúp đồng bào chúng ta.”<small>— Ý chí ra đi tìm đường cứu nước, theo nội dung tư liệu</small></div>
+</div><img class="feature-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Ho_Chi_Minh_1950s.jpg" alt="Chân dung Chủ tịch Hồ Chí Minh" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Ho_Chi_Minh_1946.jpg/640px-Ho_Chi_Minh_1946.jpg'"></div>
+<div class="cards">
+<article class="card"><div class="year">1890–1901</div><h3>Quê hương và gia đình</h3><p>Sinh tại Hoàng Trù, Nam Đàn, Nghệ An; lớn lên trong gia đình giàu truyền thống yêu nước, thương dân.</p></article>
+<article class="card"><div class="year">1901–1909</div><h3>Học tập tại Huế</h3><p>Học trường Đông Ba và Quốc học Huế; chứng kiến phong trào chống thuế tháng 5/1908.</p></article>
+<article class="card"><div class="year">1910–1911</div><h3>Vào Nam, ra đi</h3><p>Dạy học tại trường Dục Thanh, Phan Thiết; sau đó đến Sài Gòn và rời Tổ quốc ngày 5/6/1911.</p></article>
+</div></div></section>
+
+<section class="section" id="hanh-trinh"><div class="wrap">
+<div class="kicker">Dòng chảy lịch sử</div><h2 class="heading">Những chặng đường của một cuộc đời</h2><p class="lead">Theo dõi các giai đoạn quan trọng từ thời niên thiếu đến những năm tháng lãnh đạo cách mạng.</p>
+<div class="timeline">
+<div class="event"><time>1890–1911</time><div class="eventbox"><h3>Tuổi trẻ và quyết định ra đi</h3><p>Sinh tại Hoàng Trù; học tập ở Huế, tham gia phong trào chống thuế năm 1908, dạy học tại Dục Thanh năm 1910. Ngày 5/6/1911, rời Bến Nhà Rồng với tên Văn Ba.</p></div></div>
+<div class="event"><time>1911–1920</time><div class="eventbox"><h3>Bôn ba nhiều châu lục, tìm thấy con đường cứu nước</h3><p>Qua Singapore, Colombo, kênh đào Suez, Marseille và nhiều nước. Năm 1919 gửi Yêu sách của nhân dân An Nam; tháng 7/1920 đọc Luận cương của V.I. Lênin; tháng 12/1920 tham gia sáng lập Đảng Cộng sản Pháp.</p></div></div>
+<div class="event"><time>1921–1930</time><div class="eventbox"><h3>Chuẩn bị về tư tưởng, chính trị và tổ chức</h3><p>Tham gia Hội Liên hiệp thuộc địa, báo Người cùng khổ; hoạt động tại Liên Xô, Quảng Châu; thành lập Hội Việt Nam Cách mạng Thanh niên, ra báo Thanh niên, biên soạn Đường Kách mệnh. Ngày 3/2/1930 thành lập Đảng Cộng sản Việt Nam.</p></div></div>
+<div class="event"><time>1931–1940</time><div class="eventbox"><h3>Vượt qua gian khó</h3><p>Bị bắt tại Hồng Kông tháng 6/1931, được trả tự do tháng 1/1933; từ 1934–1938 học tập, nghiên cứu tại Mát-xcơ-va.</p></div></div>
+<div class="event"><time>1941–1945</time><div class="eventbox"><h3>Trở về Tổ quốc, lãnh đạo cách mạng</h3><p>Ngày 28/1/1941 trở về Pác Bó; chủ trì Hội nghị Trung ương lần thứ 8, thành lập Mặt trận Việt Minh. Cách mạng Tháng Tám thắng lợi; ngày 2/9/1945 đọc Tuyên ngôn Độc lập tại Ba Đình.</p></div></div>
+<div class="event"><time>1945–1954</time><div class="eventbox"><h3>Kháng chiến chống Pháp</h3><p>Lãnh đạo xây dựng chính quyền, phát động toàn quốc kháng chiến ngày 19/12/1946; cùng Trung ương Đảng lãnh đạo kháng chiến, đỉnh cao là chiến thắng Điện Biên Phủ ngày 7/5/1954.</p></div></div>
+<div class="event"><time>1954–1969</time><div class="eventbox"><h3>Xây dựng miền Bắc, đấu tranh thống nhất đất nước</h3><p>Đề ra hai nhiệm vụ chiến lược tại Đại hội III năm 1960; ra lời kêu gọi ngày 17/7/1966 với chân lý “Không có gì quý hơn độc lập, tự do”. Di chúc được viết từ 1965–1969. Người qua đời ngày 2/9/1969 tại Hà Nội.</p></div></div>
+</div></div></section>
+
+<section class="section white" id="ban-do"><div class="wrap">
+<div class="kicker">Không gian địa lý</div><h2 class="heading">Bản đồ hành trình lịch sử</h2><p class="lead">Bản đồ tương tác đánh dấu quê hương, những nơi học tập, hoạt động và các địa danh lịch sử tiêu biểu. Chạm vào từng điểm để đọc chú thích.</p>
+<div id="map" class="mapbox" role="application" aria-label="Bản đồ các địa danh trong hành trình Hồ Chí Minh"></div>
+<p class="mapnote">Lưu ý: Bản đồ thể hiện các địa điểm tiêu biểu được nêu trong hai tài liệu, không mô tả chính xác toàn bộ lộ trình di chuyển theo từng thời điểm. Cần có kết nối Internet để tải bản đồ nền.</p>
+</div></section>
+
+<section class="section" id="tu-lieu"><div class="wrap">
+<div class="kicker">Góc tư liệu</div><h2 class="heading">Hình ảnh gợi nhớ những dấu mốc</h2><p class="lead">Một số hình ảnh tư liệu và địa danh lịch sử để minh họa nội dung. Nguồn ảnh Wikimedia Commons; vui lòng mở trang nguồn để kiểm tra tác giả và giấy phép trước khi tái sử dụng.</p>
+<div class="gallery">
+<a class="photo" href="https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Ho%20Chi%20Minh%20portrait" target="_blank" rel="noopener"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Ho_Chi_Minh_1950s.jpg" alt="Chân dung Hồ Chí Minh"><span>Chân dung Chủ tịch Hồ Chí Minh</span></a>
+<a class="photo" href="https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Ben%20Nha%20Rong" target="_blank" rel="noopener"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Nha_Rong_Harbor.jpg" alt="Bến Nhà Rồng" onerror="this.src='https://images.unsplash.com/photo-1599708153386-62bf3fsh8a4?auto=format&fit=crop&w=900&q=80'"><span>Bến Nhà Rồng – Sài Gòn</span></a>
+<a class="photo" href="https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Ba%20Dinh%20Square%201945" target="_blank" rel="noopener"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Ba_Dinh_Square_1945.jpg" alt="Quảng trường Ba Đình" onerror="this.src='https://images.unsplash.com/photo-1573270689103-d7a4e42b609a?auto=format&fit=crop&w=900&q=80'"><span>Quảng trường Ba Đình</span></a>
+<a class="photo" href="https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Dien%20Bien%20Phu%201954" target="_blank" rel="noopener"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Dien_Bien_Phu_1954.jpg" alt="Điện Biên Phủ 1954" onerror="this.src='https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=900&q=80'"><span>Chiến thắng Điện Biên Phủ</span></a>
+<a class="photo" href="https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Pac%20Bo%20Cao%20Bang" target="_blank" rel="noopener"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Pac_Bo_Cao_Bang.jpg" alt="Pác Bó Cao Bằng" onerror="this.src='https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80'"><span>Pác Bó – Cao Bằng</span></a>
+<a class="photo" href="https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Duc%20Thanh%20school%20Phan%20Thiet" target="_blank" rel="noopener"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Duc_Thanh_School.jpg" alt="Trường Dục Thanh" onerror="this.src='https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=900&q=80'"><span>Trường Dục Thanh – Phan Thiết</span></a>
+<a class="photo" href="https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Ho%20Chi%20Minh%20Mausoleum" target="_blank" rel="noopener"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Ho_Chi_Minh_Mausoleum.jpg" alt="Lăng Chủ tịch Hồ Chí Minh" onerror="this.src='https://images.unsplash.com/photo-1573270689103-d7a4e42b609a?auto=format&fit=crop&w=900&q=80'"><span>Không gian tưởng niệm tại Hà Nội</span></a>
+<a class="photo" href="https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search=Ho%20Chi%20Minh%20Quang%20Chau" target="_blank" rel="noopener"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Ho_Chi_Minh_in_China.jpg" alt="Tư liệu hoạt động tại Trung Quốc" onerror="this.src='https://images.unsplash.com/photo-1508804185872-d7badad00f7d?auto=format&fit=crop&w=900&q=80'"><span>Hoạt động cách mạng ở nước ngoài</span></a>
+</div>
+</div></section>
+
+<section class="section white" id="moc-lich-su"><div class="wrap">
+<div class="kicker">Tra cứu nhanh · Dữ liệu từ tài liệu</div><h2 class="heading">Các mốc thời gian quan trọng</h2><p class="lead">Biểu đồ dưới đây chỉ thống kê các mốc trong hai bảng tóm tắt được cung cấp; mốc 5/6/1911 xuất hiện ở cả hai tài liệu nhưng chỉ tính một lần.</p>
+<div class="chartgrid">
+<div class="chartcard"><h3>Số mốc theo thập niên</h3><p>Phân nhóm 19 mốc duy nhất theo thập niên, căn cứ năm bắt đầu của từng mốc.</p><div class="chartarea"><canvas id="timelineChart"></canvas></div></div>
+<div class="chartcard"><h3>Số mốc trong từng giai đoạn</h3><p>Đếm 19 mốc duy nhất từ hai bảng tóm tắt, phân nhóm theo thời kỳ.</p><div class="chartarea"><canvas id="periodChart"></canvas></div></div>
+</div>
+<div class="tablewrap"><table><thead><tr><th>Thời gian</th><th>Sự kiện lịch sử</th></tr></thead><tbody>
+<tr><td>19/5/1890</td><td>Chủ tịch Hồ Chí Minh sinh tại làng Hoàng Trù, Nam Đàn, Nghệ An; tên thuở nhỏ là Nguyễn Sinh Cung.</td></tr>
+<tr><td>1895–1901</td><td>Theo gia đình vào Huế lần thứ nhất; năm 1901 trở về Nghệ An sau khi mẹ mất.</td></tr>
+<tr><td>1906–1909</td><td>Vào Huế lần thứ hai, học tại trường Đông Ba và Quốc học Huế.</td></tr>
+<tr><td>5/1908</td><td>Tham gia phong trào chống thuế ở Thừa Thiên – Huế với vai trò phiên dịch.</td></tr>
+<tr><td>1910</td><td>Dạy học tại trường Dục Thanh, Phan Thiết.</td></tr>
+<tr><td>5/6/1911</td><td>Rời Bến Nhà Rồng trên tàu Amiral Latouche-Tréville với tên Văn Ba.</td></tr>
+<tr><td>18/6/1919</td><td>Gửi Yêu sách của nhân dân An Nam tới Hội nghị Véc-xây.</td></tr>
+<tr><td>7/1920</td><td>Đọc Luận cương của V.I. Lênin về vấn đề dân tộc và thuộc địa.</td></tr>
+<tr><td>12/1920</td><td>Tham gia sáng lập Đảng Cộng sản Pháp tại Đại hội Tua.</td></tr>
+<tr><td>6/1925</td><td>Thành lập Hội Việt Nam Cách mạng Thanh niên tại Quảng Châu.</td></tr>
+<tr><td>3/2/1930</td><td>Thành lập Đảng Cộng sản Việt Nam.</td></tr>
+<tr><td>28/1/1941</td><td>Trở về Tổ quốc tại Pác Bó, Cao Bằng.</td></tr>
+<tr><td>19/5/1941</td><td>Thành lập Mặt trận Việt Minh.</td></tr>
+<tr><td>2/9/1945</td><td>Đọc Tuyên ngôn Độc lập tại Quảng trường Ba Đình.</td></tr>
+<tr><td>19/12/1946</td><td>Ra Lời kêu gọi toàn quốc kháng chiến.</td></tr>
+<tr><td>7/5/1954</td><td>Chiến thắng Điện Biên Phủ; Hiệp định Giơ-ne-vơ được ký ngày 21/7/1954.</td></tr>
+<tr><td>17/7/1966</td><td>Ra lời kêu gọi chống Mỹ, cứu nước: “Không có gì quý hơn độc lập, tự do”.</td></tr>
+<tr><td>2/9/1969</td><td>Chủ tịch Hồ Chí Minh qua đời tại Hà Nội, hưởng thọ 79 tuổi; để lại bản Di chúc.</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="section dark" id="y-nghia"><div class="wrap">
+<div class="kicker">Giá trị lịch sử</div><h2 class="heading">Ý nghĩa đối với dân tộc và thế giới</h2>
+<div class="meaning">
+<article><h3>Đối với dân tộc Việt Nam</h3><p>Góp phần tìm ra con đường cứu nước; chuẩn bị điều kiện tư tưởng, chính trị và tổ chức cho sự ra đời của Đảng Cộng sản Việt Nam; lãnh đạo nhân dân đấu tranh giành độc lập, xây dựng và bảo vệ đất nước.</p></article>
+<article><h3>Đối với thế giới</h3><p>Trở thành biểu tượng của phong trào giải phóng dân tộc thế kỷ XX, cổ vũ các dân tộc thuộc địa ở châu Á, châu Phi và Mỹ Latinh đấu tranh vì độc lập, tự do.</p></article>
+</div>
+<div class="quote" style="margin-top:28px;background:#f3ead7;color:#303a32">“Điều mong muốn cuối cùng của tôi là: Toàn Đảng, toàn dân ta đoàn kết phấn đấu, xây dựng một nước Việt Nam hoà bình, thống nhất, độc lập, dân chủ và giàu mạnh...”<small>— Di chúc Chủ tịch Hồ Chí Minh (1969), trích theo tài liệu cung cấp</small></div>
+</div></section>
+
+<footer class="footer"><strong>HÀNH TRÌNH HỒ CHÍ MINH · 1890–1969</strong><br>Nội dung biên soạn từ hai tài liệu người dùng cung cấp. Bản đồ sử dụng dữ liệu nền OpenStreetMap; ảnh minh họa liên kết Wikimedia Commons và một số ảnh dự phòng. Hãy kiểm tra giấy phép từng ảnh trước khi tái xuất bản.<br>© Triển lãm lịch sử số · Có thể bổ sung tên tác giả, lớp và đơn vị thực hiện.</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const places=[
+ {name:"Làng Hoàng Trù – Nam Đàn, Nghệ An",coords:[18.675,105.55],desc:"Nơi Chủ tịch Hồ Chí Minh sinh ngày 19/5/1890."},
+ {name:"Huế",coords:[16.4637,107.5909],desc:"Nơi Người sống và học tập trong hai giai đoạn 1895–1901 và 1906–1909; tham gia phong trào chống thuế tháng 5/1908."},
+ {name:"Trường Dục Thanh – Phan Thiết",coords:[10.928,108.102],desc:"Nơi Nguyễn Tất Thành dạy học năm 1910."},
+ {name:"Bến Nhà Rồng – Thành phố Hồ Chí Minh",coords:[10.768,106.706],desc:"Ngày 5/6/1911, Người lấy tên Văn Ba, lên tàu Amiral Latouche-Tréville ra đi tìm đường cứu nước."},
+ {name:"Marseille – Pháp",coords:[43.2965,5.3698],desc:"Tàu cập cảng Marseille ngày 6/7/1911 theo tài liệu."},
+ {name:"Paris – Pháp",coords:[48.8566,2.3522],desc:"Nơi Nguyễn Ái Quốc hoạt động, gửi Yêu sách của nhân dân An Nam năm 1919 và tham gia hoạt động báo chí."},
+ {name:"Tours – Pháp",coords:[47.3941,0.6848],desc:"Địa điểm Đại hội tháng 12/1920, nơi Người tham gia sáng lập Đảng Cộng sản Pháp."},
+ {name:"Mát-xcơ-va – Liên Xô",coords:[55.7558,37.6173],desc:"Nơi Người học tập, nghiên cứu và tham dự các hoạt động quốc tế trong thập niên 1920 và 1930."},
+ {name:"Quảng Châu – Trung Quốc",coords:[23.1291,113.2644],desc:"Nơi thành lập Hội Việt Nam Cách mạng Thanh niên tháng 6/1925; báo Thanh niên ra số đầu ngày 21/6/1925."},
+ {name:"Hồng Kông",coords:[22.3193,114.1694],desc:"Nơi Người bị chính quyền Anh bắt giam tháng 6/1931 và được trả tự do tháng 1/1933."},
+ {name:"Pác Bó – Cao Bằng",coords:[22.873,106.25],desc:"Ngày 28/1/1941, Người trở về Tổ quốc; tháng 5/1941 chủ trì Hội nghị Trung ương lần thứ 8."},
+ {name:"Tân Trào – Tuyên Quang",coords:[21.82,105.21],desc:"Địa điểm Người chuyển đại bản doanh từ Cao Bằng về tháng 5/1945."},
+ {name:"Quảng trường Ba Đình – Hà Nội",coords:[21.0368,105.8342],desc:"Ngày 2/9/1945, Người đọc Tuyên ngôn Độc lập."},
+ {name:"Điện Biên Phủ",coords:[21.386,103.023],desc:"Chiến thắng lịch sử ngày 7/5/1954."}
+];
+const map=L.map('map',{scrollWheelZoom:false}).setView([22,65],3);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap'}).addTo(map);
+const bounds=[];
+places.forEach((p,i)=>{const m=L.marker(p.coords).addTo(map).bindPopup('<b>'+p.name+'</b><br>'+p.desc);bounds.push(p.coords);});
+map.fitBounds(bounds,{padding:[22,22]});
+const grid='rgba(20,50,40,.10)';
+new Chart(document.getElementById('timelineChart'),{type:'bar',data:{labels:['1890s','1900s','1910s','1920s','1930s','1940s','1950s','1960s'],datasets:[{label:'Số mốc',data:[2,4,2,3,1,4,1,2],backgroundColor:'#b28a48',borderRadius:5,maxBarThickness:38}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:(c)=>c.raw+' mốc trong bảng tóm tắt'}}},scales:{y:{beginAtZero:true,ticks:{stepSize:1},grid:{color:grid}},x:{grid:{display:false}}}}});
+new Chart(document.getElementById('periodChart'),{type:'bar',data:{labels:['1890–1910','1911–1920','1921–1930','1931–1945','1946–1954','1955–1969'],datasets:[{label:'Số mốc',data:[6,4,2,3,2,2],backgroundColor:['#254f40','#a67d3c','#c4a46a','#557b69','#b65a45','#6b8177'],borderRadius:5,maxBarThickness:42}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:(c)=>c.raw+' mốc trong bảng tóm tắt'}}},scales:{y:{beginAtZero:true,ticks:{stepSize:1},grid:{color:grid}},x:{grid:{display:false},ticks:{maxRotation:30,minRotation:0}}}}});
+</script>
+</body></html>
